@@ -64,9 +64,12 @@ const VOORSTELLINGEN = [
     adres: "Vaartkom 4, 3000 Leuven",
     stad: "Leuven",
     datum: "2027-01-15",
+    tijd: "20:00",
     tekst: [
-      "Commotie speelt op vrijdag 15 januari 2027 samen met Warre Verlinden in OPEK Leuven.",
-      "Meer info over uur en tickets volgt binnenkort."
+      "Een avond met Warre Verlinden en Commotie in OPEK Leuven.",
+      "In de eerste helft speelt Warre Verlinden een preview van zijn aankomende avondvullende voorstelling \"Zeker Onzeker\".",
+      "In de tweede helft brengt Commotie een improvisatiemusical show.",
+      "Aanvang 20:00."
     ]
   },
   {
