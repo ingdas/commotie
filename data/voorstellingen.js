@@ -58,6 +58,18 @@ const VOORSTELLINGEN = [
     ]
   },
   {
+    id: "warre-verlinden-commotie-2027-01-15",
+    titel: "Warre Verlinden & Commotie",
+    locatie: "OPEK",
+    adres: "Vaartkom 4, 3000 Leuven",
+    stad: "Leuven",
+    datum: "2027-01-15",
+    tekst: [
+      "Commotie speelt op vrijdag 15 januari 2027 samen met Warre Verlinden in OPEK Leuven.",
+      "Meer info over uur en tickets volgt binnenkort."
+    ]
+  },
+  {
     id: "boenk-commotie-2026-11-21",
     titel: "BOENK! & Commotie",
     locatie: "OPEK - Kleine Zaal",
