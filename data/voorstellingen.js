@@ -60,13 +60,13 @@ const VOORSTELLINGEN = [
   {
     id: "warre-verlinden-commotie-2027-01-15",
     titel: "Warre Verlinden & Commotie",
-    locatie: "OPEK",
+    locatie: "OPEK - Kleine Zaal",
     adres: "Vaartkom 4, 3000 Leuven",
     stad: "Leuven",
     datum: "2027-01-15",
     tijd: "20:00",
     tekst: [
-      "Een avond met Warre Verlinden en Commotie in OPEK Leuven.",
+      "Een avond met Warre Verlinden en Commotie in de Kleine Zaal van OPEK Leuven.",
       "In de eerste helft speelt Warre Verlinden een preview van zijn aankomende avondvullende voorstelling \"Zeker Onzeker\".",
       "In de tweede helft brengt Commotie een improvisatiemusical show.",
       "Aanvang 20:00."
