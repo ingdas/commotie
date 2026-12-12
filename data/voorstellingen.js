@@ -65,6 +65,7 @@ const VOORSTELLINGEN = [
     stad: "Leuven",
     datum: "2027-01-15",
     tijd: "20:00",
+    tickets: "https://commotie.weticket.io/zogezegd-zeker-commotie-warre-verlinden/shop",
     tekst: [
       "Een avond met Warre Verlinden en Commotie in de Kleine Zaal van OPEK Leuven.",
       "In de eerste helft speelt Warre Verlinden een preview van zijn aankomende avondvullende voorstelling \"Zeker Onzeker\".",
