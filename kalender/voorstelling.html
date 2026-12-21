@@ -109,6 +109,13 @@
             margin-bottom: 1.75rem;
         }
 
+        .detail-poster {
+            max-width: 480px;
+            max-height: none;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
         .detail-heading {
             font-size: 1.4rem;
             font-weight: 700;
@@ -411,7 +418,9 @@
                 '<button type="button" class="detail-meta-scroll" id="scroll-to-practical" aria-label="Ga naar praktische info"><span class="icon-arrow-down"></span></button>' +
             '</div>' +
 
-            '<img class="detail-image" src="../images/groep2026.jpg" alt="De spelers van Commotie tijdens een improvisatievoorstelling">' +
+            (voorstelling.poster
+                ? '<img class="detail-image detail-poster" src="../' + voorstelling.poster + '" alt="Poster van ' + voorstelling.titel.replace(/&/g, "&amp;") + '">'
+                : '<img class="detail-image" src="../images/groep2026.jpg" alt="De spelers van Commotie tijdens een improvisatievoorstelling">') +
 
             (voorstelling.tekst || []).map(function (p, i) {
                 return i === 0 ?
