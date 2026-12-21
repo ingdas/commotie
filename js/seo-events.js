@@ -25,7 +25,7 @@ function seoBuildEventJsonLd(voorstelling, detailUrl) {
         "name": voorstelling.titel,
         "startDate": voorstelling.tijd ? seoIsoDateTime(voorstelling.datum, voorstelling.tijd) : voorstelling.datum,
         "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-        "eventStatus": "https://schema.org/EventScheduled",
+        "eventStatus": voorstelling.geannuleerd ? "https://schema.org/EventCancelled" : "https://schema.org/EventScheduled",
         "location": {
             "@type": "Place",
             "name": voorstelling.locatie,
