@@ -430,8 +430,12 @@
 
             '<div class="detail-practical" id="detail-practical">' +
                 '<p class="font-weight-bold mb-3">Praktisch</p>' +
-                (voorstelling.tickets ?
-                    '<a href="' + voorstelling.tickets + '" target="_blank" rel="noopener" class="btn btn-tickets px-4 font-weight-bold"><span class="icon-ticket"></span>Tickets</a>' :
+                (voorstelling.geannuleerd ?
+                    '<button type="button" class="btn btn-secondary px-4 font-weight-bold" disabled>Geannuleerd</button>' :
+                voorstelling.uitverkocht ?
+                    '<button type="button" class="btn btn-secondary px-4 font-weight-bold" disabled>Uitverkocht</button>' :
+                voorstelling.tickets ?
+                    '<a href="' + voorstelling.tickets + '" target="_blank" rel="noopener" class="btn btn-tickets px-4 font-weight-bold"><span class="icon-ticket"></span>' + (voorstelling.bijnaUitverkocht ? 'Laatste tickets' : 'Tickets') + '</a>' :
                     '<button type="button" class="btn btn-secondary px-4 font-weight-bold" disabled>Tickets binnenkort beschikbaar</button>') +
                 '<ul class="detail-practical-list">' +
                     '<li><span class="icon-calendar-o"></span>' + formatDatum(voorstelling.datum) + '</li>' +
