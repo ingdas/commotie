@@ -3,7 +3,7 @@
 // Gebruik: node scripts/bekhand-kalender.mjs   (BEKHAND_URL overschrijft de bron)
 import { readFile, writeFile } from 'node:fs/promises';
 
-const BRON = process.env.BEKHAND_URL || 'https://start.klanke.be/bekhand/website/voorstellingen.json';
+const BRON = process.env.BEKHAND_URL || 'https://bekhand.ingel.ing/website/voorstellingen.json';
 const DOEL = new URL('../data/voorstellingen.js', import.meta.url);
 
 const res = await fetch(BRON, { signal: AbortSignal.timeout(30000) });
