@@ -43,27 +43,31 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
 /* het logo heeft een eigen vak en komt daar nooit buiten */
 .logo{display:block;width:100%;max-width:44rem;height:auto;overflow:hidden}
 .logo .woord{fill:var(--letter)}
-.soknoot .s{fill:var(--sok)}.soknoot .i{fill:var(--sokinkt,var(--letter))}.soknoot .g{fill:#ffb81c}
+.soknoot .s{fill:var(--sok)}.soknoot .i{fill:var(--sokinkt,var(--letter))}
+.soknoot .l{fill:none;stroke:var(--sok);stroke-width:36.4;stroke-linecap:round;stroke-linejoin:round}
 .logo .mond{fill:var(--mond)}
-/* beweging, klein gehouden: bij het laden zakken de blokjes op hun plaats. Daarna, om de 8 seconden,
-   loopt er een golfje van teen naar vlag, gaat de O even open, en tikt de voet twee keer. */
-.soknoot path{animation:in .55s calc(var(--i)*.07s) cubic-bezier(.2,.8,.3,1) both}
-.logo .soknoot path{animation:in .55s calc(var(--i)*.07s) cubic-bezier(.2,.8,.3,1) both,golf 8s calc(1.6s + var(--i)*.09s) ease-in-out infinite}
-.logo .soknoot .teen{animation-name:in,golfteen}.logo .soknoot .wreef{animation-name:in,golfwreef}
-.logo .soknoot .vlag{animation-name:in,golfvlag;transform-box:fill-box;transform-origin:0 50%}
-.logo .o{animation:o 8s 2.2s ease-in-out infinite}
-.logo .mond{transform-box:fill-box;transform-origin:50% 50%;animation:open 8s 2.2s ease-in-out infinite}
-@keyframes in{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+/* beweging: klein en kort, daarna lang stil. --t = begin, --i = volgorde binnen de sok */
+.logo [class*="a-"]{animation:8s calc(var(--t,1s) + var(--i,0)*.09s) ease-in-out infinite}
+.logo .a-teen{animation-name:teen}.logo .a-tik{animation-name:tik}.logo .a-vlag{animation-name:vlag}.logo .a-waai{animation-name:waai}
+.logo .a-golf{animation-name:golf}.logo .a-streep{animation-name:streep}.logo .a-bol{animation-name:bol}.logo .a-veer{animation-name:veer}.logo .a-wieg{animation-name:wieg}
+.logo .a-tekenen{stroke-dasharray:100 200;animation-name:tekenen;animation-duration:9s}
+@keyframes teen{0%,4%,8%,100%{transform:none}2%,6%{transform:rotate(9deg)}}
+@keyframes tik{0%,4.5%,9%,100%{transform:none}2.2%,6.7%{transform:rotate(12deg)}}
+@keyframes vlag{0%,2%,18%,100%{transform:none}5%{transform:rotate(-5deg)}9%{transform:rotate(3deg)}13%{transform:rotate(-1.5deg)}}
+@keyframes waai{0%,36%,100%{transform:none}5%,17%{transform:rotate(-9deg)}11%,23%{transform:rotate(-2deg)}29%{transform:rotate(-6deg)}}
 @keyframes golf{0%,8%,100%{transform:none}3.5%{transform:translateY(-4px)}}
-@keyframes golfteen{0%,8%,50%,54%,58%,100%{transform:none}3.5%{transform:translateY(-4px)}52%,56%{transform:translateY(-3.5px)}}
-@keyframes golfwreef{0%,8%,50%,54%,58%,100%{transform:none}3.5%{transform:translateY(-4px)}52%,56%{transform:translateY(-1.7px)}}
-@keyframes golfvlag{0%,13%,100%{transform:none}3.5%{transform:translateY(-4px) rotate(-5deg)}8%{transform:rotate(2deg)}}
-@keyframes o{0%,14%,100%{transform:none}4%,9%{transform:translateY(-5px)}}
-@keyframes open{0%,14%,100%{transform:none}4%,9%{transform:scale(1.12,1.1)}}
+@keyframes streep{0%,14%,100%{transform:none}4%,8%{transform:translateY(7px)}}
+@keyframes bol{0%,9%,100%{transform:none}4%{transform:scale(1.13)}}
+/* stilstaand deel krijgt dezelfde behandeling als het bewegende, anders verspringt de lijn een halve pixel */
+.logo .a-stil{animation-name:stil}
+@keyframes stil{0%,100%{transform:none}50%{transform:translateY(.01px)}}
+@keyframes veer{0%,17%,100%{transform:none}4%{transform:translateY(6px)}7%{transform:translateY(-5px)}10.5%{transform:translateY(2.5px)}14%{transform:translateY(-1px)}}
+@keyframes wieg{0%,5%,10%,100%{transform:none}2.5%,7.5%{transform:rotate(2.5deg)}}
+@keyframes tekenen{0%,28%,62%,100%{stroke-dashoffset:0;opacity:1}40%{stroke-dashoffset:-100;opacity:1}40.1%{stroke-dashoffset:-100;opacity:0}41%{stroke-dashoffset:100;opacity:0}41.5%{stroke-dashoffset:98;opacity:1}}
 /* logo in het midden */
 [data-plaats=midden] .intro{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(1.5rem,2.5vw,2.25rem)}
 [data-plaats=midden] .intro h1{width:100%}
-[data-plaats=midden] .logo{margin:0 auto;width:min(62vw,31rem)}
+[data-plaats=midden] .kop .logo{margin:0 auto;width:min(62vw,31rem)}
 [data-plaats=midden] .intro p{margin-left:auto;margin-right:auto;font-size:clamp(1.35rem,2vw,2rem);max-width:19em}
 .podium{width:100%;height:clamp(20rem,50vw,75rem);object-fit:cover;object-position:62% 46%;background:var(--inkt)}
 
@@ -135,6 +139,16 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
 .proef .staal{border-radius:50%;border:2px solid #141111;background:var(--s);margin:0 .15rem}
 .proef .staal[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #141111;background:var(--s)}
 
+/* galerij op /nieuw-logo/ */
+.galerij{padding:clamp(1.5rem,3.2vw,3rem) var(--rand) 4rem}
+.galerij h1{font-weight:800;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 clamp(1.25rem,2.5vw,2rem)}
+.galerij ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:clamp(1.75rem,2.6vw,2.5rem) clamp(1rem,1.8vw,1.75rem)}
+.galerij a{display:block;text-decoration:none}
+.galerij .logo{box-sizing:border-box;max-width:none;background:var(--vlak);padding:13% 17%;border-radius:6px}
+.galerij a>span{display:flex;flex-direction:column;align-items:flex-start;gap:.1rem;margin-top:.7rem;line-height:1.35}
+.galerij .naar{text-decoration:underline;text-underline-offset:.18em}
+.galerij a:hover .naar{text-decoration-thickness:.16em}
+
 @media (max-width:860px){
  .balk{position:relative}
  .menuknop{display:block;font:600 1rem Bricolage,sans-serif;background:none;border:2px solid currentColor;color:inherit;border-radius:99px;padding:.45rem 1rem;cursor:pointer}
@@ -149,8 +163,8 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
  .speler:nth-child(n){transform:none}.speler:last-child:nth-child(odd){grid-column:1/-1}.speler:last-child:nth-child(odd) img{width:calc(50% - .625rem)}.speler:nth-child(2n){transform:translateY(-1.8rem)}
  .fotos ul{grid-template-columns:repeat(2,1fr)}
  .intro{grid-template-columns:1fr;gap:1.5rem;padding-top:.25rem}.intro p{margin-bottom:1.1rem}
- .logo{width:min(62vw,20rem)}
+ .kop .logo{width:min(62vw,20rem)}
  .podium{height:80vw;object-position:58% 30%}
 }
 @media (max-width:420px){.over h2{font-size:10.4vw}.speler q{font-size:1rem}.fotos ul{gap:1.5rem .75rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo *,.soknoot path{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo *{animation:none!important}}
