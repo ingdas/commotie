@@ -167,12 +167,25 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
 .galerij .naar{text-decoration:underline;text-underline-offset:.18em}
 .galerij a:hover .naar{text-decoration-thickness:.16em}
 
+.vorige{margin-top:clamp(2.5rem,5vw,4rem)}
+/* vorige versies op /nieuw-logo/vorige/ */
+.archief{padding:clamp(1.5rem,3.2vw,3rem) var(--rand) 5rem}
+.archief h1{font-weight:800;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:1.5rem 0 .5rem}
+.archief h2{font-size:clamp(1.6rem,2.8vw,2.3rem);margin:clamp(3rem,6vw,5rem) 0 0;border-top:3px solid var(--inkt);padding-top:1rem}
+.archief section{margin-top:clamp(1.75rem,3vw,2.5rem)}
+.archief ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,18rem),1fr));gap:1.5rem clamp(1rem,1.8vw,1.75rem);align-items:start;margin-top:.9rem;max-width:72rem}
+.archief .breed{grid-column:1/-1;max-width:52rem}
+.archief li a{display:block}
+.archief img{width:auto;max-width:100%;max-height:44rem;margin-bottom:.5rem}
+.archief .sites{display:flex;flex-wrap:wrap;gap:.4rem 1.75rem;font-weight:600}
+
 @media (max-width:860px){
  .balk{position:relative}
  .menuknop{display:block;font:600 1rem Bricolage,sans-serif;background:none;border:2px solid currentColor;color:inherit;border-radius:99px;padding:.45rem 1rem;cursor:pointer}
  .js .balk nav{display:none;position:absolute;z-index:4;top:100%;left:0;right:0;background:var(--vlak);padding:0 var(--rand) 1.25rem;border-bottom:3px solid var(--letter)}
  .js .balk nav.open{display:block}
  .js .balk nav ul{display:block}.js .balk nav a{font-size:1.5rem}
+ .archief ul{grid-template-columns:1fr 1fr}
  .over{grid-template-columns:1fr}
  .show{grid-template-columns:5.5rem 1fr;align-items:start}
  .show .tickets{grid-column:2}

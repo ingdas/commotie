@@ -1,0 +1,144 @@
+@font-face{font-family:Bricolage;src:url(../../font/bricolage-grotesque-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Bricolage;src:url(../../font/bricolage-grotesque-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:Bricolage;src:url(../../font/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
+:root{--inkt:#141111;--rood:#e3221c;--roze:#ffd6d1;--geel:#ffe08a;--wit:#fff;
+ --vlak:var(--roze);--letter:var(--inkt);--sok:var(--rood);--mond:var(--rood);--vlak2:var(--geel);
+ --rand:clamp(1rem,3.2vw,3rem);--lucht:clamp(4rem,9vw,8.5rem)}
+[data-kleur=geel]{--vlak:var(--geel);--vlak2:var(--roze)}
+[data-kleur=rood]{--vlak:var(--rood);--letter:var(--wit);--sok:var(--wit);--mond:var(--inkt);--sokinkt:var(--inkt)}
+[data-kleur=zwart]{--vlak:var(--inkt);--letter:var(--wit)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;font:400 1.125rem/1.55 Bricolage,system-ui,sans-serif;color:var(--inkt);background:var(--wit)}
+h1,h2,h3,p,ul,figure,blockquote{margin:0;padding:0}
+ul{list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.09em}
+a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:2px}
+h2{font-weight:800;font-size:clamp(2.4rem,6vw,5rem);line-height:1;letter-spacing:-.025em;text-wrap:balance}
+h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter-spacing:-.01em}
+.vlak{padding:var(--lucht) var(--rand)}
+.knop{display:inline-block;font:600 1.0625rem/1.25 Bricolage,sans-serif;padding:.85em 1.25em;border:0;border-radius:99px;background:var(--inkt);color:var(--wit);text-decoration:none;cursor:pointer}
+.knop:hover{text-decoration:underline}
+.springlink{position:absolute;left:-99rem}.springlink:focus{left:1rem;top:1rem;z-index:9;background:#fff;padding:.5rem 1rem}
+
+/* kop */
+.kop{background:var(--vlak);color:var(--letter)}
+.balk{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;padding:1.4rem var(--rand)}
+.balk nav ul{display:flex;flex-wrap:wrap;gap:.2rem 1.6rem}
+.balk nav a{font-weight:600;font-size:1rem;text-decoration:none;display:block;padding:.35rem 0}
+.balk nav a:hover{text-decoration:underline}
+.menuknop{display:none}
+.intro{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:end;padding:clamp(.5rem,1.5vw,1.5rem) var(--rand) clamp(2rem,3.5vw,3.5rem)}
+.intro h1{margin:0}
+.intro p{font-size:clamp(1.35rem,2.5vw,2.6rem);line-height:1.18;font-weight:600;letter-spacing:-.01em;max-width:15em;margin-bottom:1.5rem;text-wrap:balance}
+.kop .knop{background:var(--letter);color:var(--vlak)}
+/* het logo heeft een eigen vak en komt daar nooit buiten */
+.logo{display:block;width:100%;max-width:44rem;height:auto;overflow:hidden}
+.logo .woord{fill:var(--letter)}
+.soknoot .s{fill:var(--sok)}.soknoot .i{fill:var(--sokinkt,var(--letter))}.soknoot .g{fill:#ffb81c}
+.logo .mond{fill:var(--mond)}
+/* beweging, klein gehouden: bij het laden zakken de blokjes op hun plaats. Daarna, om de 8 seconden,
+   loopt er een golfje van teen naar vlag, gaat de O even open, en tikt de voet twee keer. */
+.soknoot path{animation:in .55s calc(var(--i)*.07s) cubic-bezier(.2,.8,.3,1) both}
+.logo .soknoot path{animation:in .55s calc(var(--i)*.07s) cubic-bezier(.2,.8,.3,1) both,golf 8s calc(1.6s + var(--i)*.09s) ease-in-out infinite}
+.logo .soknoot .teen{animation-name:in,golfteen}.logo .soknoot .wreef{animation-name:in,golfwreef}
+.logo .soknoot .vlag{animation-name:in,golfvlag;transform-box:fill-box;transform-origin:0 50%}
+.logo .o{animation:o 8s 2.2s ease-in-out infinite}
+.logo .mond{transform-box:fill-box;transform-origin:50% 50%;animation:open 8s 2.2s ease-in-out infinite}
+@keyframes in{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+@keyframes golf{0%,8%,100%{transform:none}3.5%{transform:translateY(-4px)}}
+@keyframes golfteen{0%,8%,50%,54%,58%,100%{transform:none}3.5%{transform:translateY(-4px)}52%,56%{transform:translateY(-3.5px)}}
+@keyframes golfwreef{0%,8%,50%,54%,58%,100%{transform:none}3.5%{transform:translateY(-4px)}52%,56%{transform:translateY(-1.7px)}}
+@keyframes golfvlag{0%,13%,100%{transform:none}3.5%{transform:translateY(-4px) rotate(-5deg)}8%{transform:rotate(2deg)}}
+@keyframes o{0%,14%,100%{transform:none}4%,9%{transform:translateY(-5px)}}
+@keyframes open{0%,14%,100%{transform:none}4%,9%{transform:scale(1.12,1.1)}}
+.podium{width:100%;height:clamp(20rem,50vw,75rem);object-fit:cover;object-position:62% 46%;background:var(--inkt)}
+
+/* kalender */
+.kalender{background:var(--vlak2)}
+.shows{margin-top:clamp(2rem,4vw,3.5rem);border-top:3px solid var(--inkt)}
+.show{display:grid;grid-template-columns:minmax(6.5rem,11rem) 1fr auto clamp(6rem,12vw,10rem);gap:.5rem clamp(1rem,3vw,3rem);align-items:center;padding:1.5rem 0;border-bottom:3px solid var(--inkt)}
+.dag{font-weight:800;font-size:clamp(3.6rem,8vw,7rem);line-height:.8;letter-spacing:-.04em}
+.maand{display:block;font-size:1.0625rem;letter-spacing:0;line-height:1.2;margin-top:.7rem;font-weight:600}
+.show h3{font-size:clamp(1.5rem,3.2vw,2.6rem);line-height:1.05;letter-spacing:-.02em}
+.show h3 a{text-decoration:none}.show h3 a:hover{text-decoration:underline}
+.show p{margin-top:.5rem}
+.show img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px}
+.label{display:inline-block;background:var(--rood);color:#fff;font-weight:600;font-size:.95rem;padding:.1em .7em;border-radius:99px;margin-top:.6rem}
+.leeg{padding:2rem 0;font-size:1.3rem}
+.volg{margin-top:2.5rem;max-width:36em}
+
+/* over ons */
+.over{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.over .groot{font-size:clamp(1.35rem,2.1vw,1.85rem);line-height:1.35;margin-top:1.75rem;text-wrap:pretty}
+.over .groot+p{margin-top:1.25rem;max-width:34em}
+.over h2{font-size:clamp(2.35rem,4.3vw,4.2rem)}
+.over img{width:100%;border-radius:4px}
+
+/* spelers: elk portret heeft de vorm van de O, telkens staat er een hoger */
+.spelers{background:var(--vlak);color:var(--letter)}
+.spelers>p{max-width:36em;margin-top:1.5rem}
+.groep{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(3.5rem,6vw,6rem) clamp(1.5rem,5vw,5rem);margin:clamp(4.5rem,8vw,7.5rem) auto 0;max-width:68rem}
+.speler{text-align:center}
+.speler:nth-child(3n+2){transform:translateY(-2.6rem)}
+.speler img{width:min(100%,17rem);aspect-ratio:5/6;object-fit:cover;border-radius:50%;margin:0 auto 1.25rem}
+.speler .rol{font-weight:600}
+.speler q{display:block;margin-top:.35rem;quotes:"\201C" "\201D"}
+
+/* boeken */
+.zin{background:var(--rood);color:#fff}
+.zin .top{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:1.5rem 3rem}
+.zin .top p{font-size:clamp(1.2rem,1.8vw,1.5rem);line-height:1.35;margin-top:1.25rem}
+.zin .knop{background:#fff;color:var(--inkt);font-size:1.25rem}
+.formats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2.25rem clamp(1.5rem,4vw,4rem);margin-top:clamp(2.5rem,5vw,4.5rem)}
+.formats p{margin-top:.5rem;font-size:1.1875rem;line-height:1.45}
+
+/* reacties */
+.reacties ul{columns:3 20rem;column-gap:clamp(2rem,4vw,4rem);margin-top:clamp(2rem,4vw,3.5rem)}
+.reacties li{break-inside:avoid;padding-bottom:2.75rem}
+.reacties blockquote{font-size:1.25rem;line-height:1.42}
+.reacties li p{font-weight:600;margin-top:.75rem}
+
+/* foto's */
+.fotos{background:var(--inkt);color:#fff}
+.fotos ul{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem 1.25rem;margin-top:clamp(2rem,4vw,3.5rem)}
+.fotos img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:4px}
+.fotos a{text-decoration:none;display:block}.fotos a:hover span{text-decoration:underline}
+.fotos span{display:block;margin-top:.6rem;font-weight:600}
+
+/* voet */
+.voet{background:var(--vlak);color:var(--letter);display:flex;justify-content:space-between;align-items:end;gap:2.5rem;flex-wrap:wrap}
+.voet .mail{font-weight:800;font-size:clamp(1.7rem,5.4vw,4.6rem);line-height:1.05;letter-spacing:-.03em;display:inline-block;margin:1rem 0 1.75rem}
+.voet ul{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem;font-weight:600}
+.voet svg{width:clamp(7rem,15vw,13rem);height:auto;overflow:visible}
+
+/* proefbalk: hoort niet bij het ontwerp, staat gewoon helemaal onderaan */
+.proef{display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 2rem;background:#fff;color:#141111;padding:1.25rem var(--rand);font-size:1rem}
+.proef fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}
+.proef legend{float:left;padding:0 .4rem 0 0;font-weight:600}
+.proef button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:8px;min-width:2.1rem;height:2.1rem;padding:0}
+.proef button[aria-pressed=true]{background:#141111;color:#fff}
+.proef .staal{border-radius:50%;border:2px solid #141111;background:var(--s);margin:0 .15rem}
+.proef .staal[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #141111;background:var(--s)}
+
+@media (max-width:860px){
+ .balk{position:relative}
+ .menuknop{display:block;font:600 1rem Bricolage,sans-serif;background:none;border:2px solid currentColor;color:inherit;border-radius:99px;padding:.45rem 1rem;cursor:pointer}
+ .js .balk nav{display:none;position:absolute;z-index:4;top:100%;left:0;right:0;background:var(--vlak);padding:0 var(--rand) 1.25rem;border-bottom:3px solid var(--letter)}
+ .js .balk nav.open{display:block}
+ .js .balk nav ul{display:block}.js .balk nav a{font-size:1.5rem}
+ .over{grid-template-columns:1fr}
+ .show{grid-template-columns:5.5rem 1fr;align-items:start}
+ .show .tickets{grid-column:2}
+ .show img{display:none}
+ .groep{grid-template-columns:repeat(2,1fr);gap:3rem 1.25rem}
+ .speler:nth-child(n){transform:none}.speler:last-child:nth-child(odd){grid-column:1/-1}.speler:last-child:nth-child(odd) img{width:calc(50% - .625rem)}.speler:nth-child(2n){transform:translateY(-1.8rem)}
+ .fotos ul{grid-template-columns:repeat(2,1fr)}
+ .intro{grid-template-columns:1fr;gap:1.5rem;padding-top:.25rem}.intro p{margin-bottom:1.1rem}
+ .logo{width:min(62vw,20rem)}
+ .podium{height:80vw;object-position:58% 30%}
+}
+@media (max-width:420px){.over h2{font-size:10.4vw}.speler q{font-size:1rem}.fotos ul{gap:1.5rem .75rem}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo *,.soknoot path{animation:none!important}}
