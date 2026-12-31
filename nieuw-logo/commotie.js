@@ -1,6 +1,6 @@
 // De geblokte soknoot van Ingmar als bouwdoos. Elk blok: d (pad rond eigen midden), x, y (plaats), k ('s' sok, 'i' inkt, 'g' geel); v: naam voor de beweging.
 // Eenheid: hele noot 182 hoog, midden op (0,0). Zelfde eenheid als de letters (hoofdletter = 100).
-var SOKKEN = ['klassiek', 'rood', 'strepen', 'dubbel', 'kort', 'bont', 'paar', 'los'];
+var SOKKEN = ['klassiek', 'rood', 'strepen', 'dubbel', 'kort', 'bont', 'los'];
 function blokken(soort) {
   var b = 36.9, g = 4.9, v = 46.7, uit = [], f = function (n) { return +n.toFixed(2); };
   function blok(k, x, y, w, h, vorm, r) {
