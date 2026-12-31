@@ -2,10 +2,10 @@
 @font-face{font-family:Bricolage;src:url(font/bricolage-grotesque-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:Bricolage;src:url(font/bricolage-grotesque-latin-800-normal.woff2) format("woff2");font-weight:800;font-display:swap}
 :root{--inkt:#141111;--rood:#e3221c;--roze:#ffd6d1;--geel:#ffe08a;--wit:#fff;
- --vlak:var(--roze);--letter:var(--inkt);--sok:var(--rood);--vlak2:var(--geel);
+ --vlak:var(--roze);--letter:var(--inkt);--sok:var(--rood);--mond:var(--rood);--vlak2:var(--geel);
  --rand:clamp(1rem,3.2vw,3rem);--lucht:clamp(4rem,9vw,8.5rem)}
 [data-kleur=geel]{--vlak:var(--geel);--vlak2:var(--roze)}
-[data-kleur=rood]{--vlak:var(--rood);--letter:var(--wit);--sok:var(--wit);--sokinkt:var(--inkt)}
+[data-kleur=rood]{--vlak:var(--rood);--letter:var(--wit);--sok:var(--wit);--mond:var(--inkt);--sokinkt:var(--inkt)}
 [data-kleur=zwart]{--vlak:var(--inkt);--letter:var(--wit)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
@@ -38,10 +38,22 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
 .logo{display:block;width:100%;max-width:44rem;height:auto;overflow:hidden}
 .logo .woord{fill:var(--letter)}
 .soknoot .s{fill:var(--sok)}.soknoot .i{fill:var(--sokinkt,var(--letter))}.soknoot .g{fill:#ffb81c}
-/* enige beweging: af en toe een klein voettikje */
-.logo .teen{animation:tik 9s 1.5s infinite}.logo .wreef{animation:tik2 9s 1.5s infinite}
-@keyframes tik{0%,4%,8%,100%{transform:none;animation-timing-function:ease-out}2%,6%{transform:translateY(-3.5px);animation-timing-function:ease-in}}
-@keyframes tik2{0%,4%,8%,100%{transform:none;animation-timing-function:ease-out}2%,6%{transform:translateY(-1.7px);animation-timing-function:ease-in}}
+.logo .mond{fill:var(--mond)}
+/* beweging, klein gehouden: bij het laden zakken de blokjes op hun plaats. Daarna, om de 8 seconden,
+   loopt er een golfje van teen naar vlag, gaat de O even open, en tikt de voet twee keer. */
+.soknoot path{animation:in .55s calc(var(--i)*.07s) cubic-bezier(.2,.8,.3,1) both}
+.logo .soknoot path{animation:in .55s calc(var(--i)*.07s) cubic-bezier(.2,.8,.3,1) both,golf 8s calc(1.6s + var(--i)*.09s) ease-in-out infinite}
+.logo .soknoot .teen{animation-name:in,golfteen}.logo .soknoot .wreef{animation-name:in,golfwreef}
+.logo .soknoot .vlag{animation-name:in,golfvlag;transform-box:fill-box;transform-origin:0 50%}
+.logo .o{animation:o 8s 2.2s ease-in-out infinite}
+.logo .mond{transform-box:fill-box;transform-origin:50% 50%;animation:open 8s 2.2s ease-in-out infinite}
+@keyframes in{from{opacity:0;transform:translateY(-9px)}to{opacity:1;transform:none}}
+@keyframes golf{0%,8%,100%{transform:none}3.5%{transform:translateY(-4px)}}
+@keyframes golfteen{0%,8%,50%,54%,58%,100%{transform:none}3.5%{transform:translateY(-4px)}52%,56%{transform:translateY(-3.5px)}}
+@keyframes golfwreef{0%,8%,50%,54%,58%,100%{transform:none}3.5%{transform:translateY(-4px)}52%,56%{transform:translateY(-1.7px)}}
+@keyframes golfvlag{0%,13%,100%{transform:none}3.5%{transform:translateY(-4px) rotate(-5deg)}8%{transform:rotate(2deg)}}
+@keyframes o{0%,14%,100%{transform:none}4%,9%{transform:translateY(-5px)}}
+@keyframes open{0%,14%,100%{transform:none}4%,9%{transform:scale(1.12,1.1)}}
 .podium{width:100%;height:clamp(20rem,50vw,75rem);object-fit:cover;object-position:62% 46%;background:var(--inkt)}
 
 /* kalender */
@@ -129,4 +141,4 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
  .podium{height:80vw;object-position:58% 30%}
 }
 @media (max-width:420px){.over h2{font-size:10.4vw}.speler q{font-size:1rem}.fotos ul{gap:1.5rem .75rem}}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo *{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.logo *,.soknoot path{animation:none!important}}

@@ -45,11 +45,11 @@ function blokken(soort) {
   function kiesSok(w) {
     $$('.soknoot').forEach(function (doel) {
       doel.textContent = '';
-      blokken(w).forEach(function (p) {
+      blokken(w).forEach(function (p, i) {
         var g = document.createElementNS(NS, 'g'), e = document.createElementNS(NS, 'path');
         g.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') rotate(' + p.r + ')');
         e.setAttribute('d', p.d); e.setAttribute('class', (p.k + ' ' + p.v).trim());
-        g.appendChild(e); doel.appendChild(g);
+        e.style.setProperty('--i', i); g.appendChild(e); doel.appendChild(g);
       });
     });
     druk('sok', w);
