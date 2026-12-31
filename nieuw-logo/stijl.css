@@ -44,7 +44,14 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
 .logo{display:block;width:100%;max-width:44rem;height:auto;overflow:hidden}
 .logo .woord{fill:var(--letter)}
 .soknoot .s{fill:var(--sok)}.soknoot .i{fill:var(--sokinkt,var(--letter))}
-.soknoot .l{fill:none;stroke:var(--sok);stroke-width:36.4;stroke-linecap:round;stroke-linejoin:round}
+.soknoot{--kr:var(--sok);--kg:#FFB20F;--kb:#2A4FD0;--kd:#8A0F2C}
+[data-kleur=geel] .soknoot{--kg:#F58A07}
+[data-kleur=rood] .soknoot{--kb:#1B2A7A;--kd:#7A0A10}
+[data-kleur=zwart] .soknoot,[data-kleur=gordijn] .soknoot,[data-kleur=nacht] .soknoot,.voet .soknoot{--kb:#7DA2FF;--kd:#FFC9BF}
+[data-kleur=oranje] .soknoot{--kg:#FFD94D;--kb:#1B2A7A;--kd:#7A1E04}
+.soknoot .kr{--c:var(--kr)}.soknoot .kg{--c:var(--kg)}.soknoot .kb{--c:var(--kb)}.soknoot .kd{--c:var(--kd)}
+.soknoot [class^=k]{fill:var(--c)}
+.soknoot .l{fill:none;stroke:var(--c,var(--sok));stroke-width:36.4;stroke-linecap:round;stroke-linejoin:round}
 .logo .mond{fill:var(--mond)}
 /* beweging: klein en kort, daarna lang stil. --t = begin, --i = volgorde binnen de sok */
 .logo [class*="a-"]{animation:8s calc(var(--t,1s) + var(--i,0)*.09s) ease-in-out infinite}
@@ -63,6 +70,16 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
 @keyframes stil{0%,100%{transform:none}50%{transform:translateY(.01px)}}
 @keyframes veer{0%,17%,100%{transform:none}4%{transform:translateY(6px)}7%{transform:translateY(-5px)}10.5%{transform:translateY(2.5px)}14%{transform:translateY(-1px)}}
 @keyframes wieg{0%,5%,10%,100%{transform:none}2.5%,7.5%{transform:rotate(2.5deg)}}
+.logo .a-puls1{animation-name:puls1}.logo .a-puls2{animation-name:puls2}
+@keyframes puls1{0%,14%,100%{stroke-width:22}6%{stroke-width:27}}
+@keyframes puls2{0%,11%,100%{stroke-width:8}4%{stroke-width:14}}
+.soknoot .a-over{stroke-dasharray:100 200;stroke-dashoffset:100;opacity:0}
+.logo .a-over{animation-name:over;animation-duration:15s}.logo .a-onder{animation-name:onder;animation-duration:15s}
+/* de volgende kleur loopt over de vorige heen; de sok is dus nooit weg */
+@keyframes over{0%,10%{stroke:var(--kb);stroke-dashoffset:100;opacity:0}10.1%{stroke:var(--kb);stroke-dashoffset:99;opacity:1}20%,33.3%{stroke:var(--kb);stroke-dashoffset:0;opacity:1}
+33.4%,43.3%{stroke:var(--kg);stroke-dashoffset:100;opacity:0}43.4%{stroke:var(--kg);stroke-dashoffset:99;opacity:1}53.3%,66.6%{stroke:var(--kg);stroke-dashoffset:0;opacity:1}
+66.7%,76.6%{stroke:var(--kr);stroke-dashoffset:100;opacity:0}76.7%{stroke:var(--kr);stroke-dashoffset:99;opacity:1}86.6%,100%{stroke:var(--kr);stroke-dashoffset:0;opacity:1}}
+@keyframes onder{0%,25%{stroke:var(--kr)}25.1%,58%{stroke:var(--kb)}58.1%,91%{stroke:var(--kg)}91.1%,100%{stroke:var(--kr)}}
 @keyframes tekenen{0%,28%,62%,100%{stroke-dashoffset:0;opacity:1}40%{stroke-dashoffset:-100;opacity:1}40.1%{stroke-dashoffset:-100;opacity:0}41%{stroke-dashoffset:100;opacity:0}41.5%{stroke-dashoffset:98;opacity:1}}
 /* logo in het midden */
 [data-plaats=midden] .intro{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(1.5rem,2.5vw,2.25rem)}
@@ -142,6 +159,7 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
 /* galerij op /nieuw-logo/ */
 .galerij{padding:clamp(1.5rem,3.2vw,3rem) var(--rand) 4rem}
 .galerij h1{font-weight:800;font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 clamp(1.25rem,2.5vw,2rem)}
+.galerij h2{font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-.015em;margin:clamp(2.5rem,5vw,4rem) 0 clamp(1rem,2vw,1.5rem)}
 .galerij ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,21rem),1fr));gap:clamp(1.75rem,2.6vw,2.5rem) clamp(1rem,1.8vw,1.75rem)}
 .galerij a{display:block;text-decoration:none}
 .galerij .logo{box-sizing:border-box;max-width:none;background:var(--vlak);padding:13% 17%;border-radius:6px}

@@ -19,6 +19,9 @@ var LOGOS = (function () {
     return lijnstuk(.5, 4.5, 1.5, 4.5, b === 'tikken' ? 'tik' : 'stil', [1.5, 4.5]) + lijnstuk(1.5, 4.5, 1.5, veer ? .7 : .5, 'stil') +
       (veer ? '<g class="a-veer">' + lijnstuk(1.5, 4.1, 1.5, .5) : '') + lijnstuk(1.5, .5, 3.2, 1.75, b === 'vlag' ? 'waai' : 'vlag', [1.5, .5]) + (veer ? '</g>' : '');
   }
+  // meerkleurig: kr rood, kg geel, kb blauw, kd donkerrood (stijl.css past ze aan de achtergrond aan)
+  var D = p('M', .5, 4.5, 'H', 1.5, 'V', .5, 'L', 3.2, 1.75);
+  function L(k, d, b, o) { return '<path' + kl('l ' + k, b) + stijl(b, o || [0, 0]) + ' d="' + d + '"/>'; }
   return [
     { id: 'kwartcirkels', naam: 'Rechthoek en kwartcirkels', w: 3.4 * u, svg: vlag('i', 2, 1.4, .9, 1, true) + P('s', teen, 'teen', [1, 5]) + R('s', 1, 0, 1, 4.02) + P('i', hiel) },
     { id: 'blokjes', naam: 'Blokjes', w: 3.4 * u, svg: P('i', hiel, 'golf', [0, 0], 0) + '<g transform="translate(' + n(-2 * g * u) + ' 0)">' + P('s', teen, 'golf', [0, 0], 1) + '</g>' + R('s', 1, 1 + g, 1, 3 - 3 * g, 'golf', [0, 0], 2) + R('s', 1, 0, 1, 1 - g, 'golf', [0, 0], 3) + vlag('i', 2 + 2 * g, 1.4, .9, 1) },
@@ -29,7 +32,20 @@ var LOGOS = (function () {
     { id: 'sportsok', naam: 'Sportsok', w: 3.3 * u, svg: vlag('s', 2, 1.3, .85, .9, true) + C('s', .1, 4, .5, 'teen', [1.1, 5]) + R('s', 1, 0, 1, 4.02) + R('i', 1, 4, 1, 1) + R('i', 1, .55, 1, .28, 'streep', [0, 0], 1) + R('i', 1, 1.1, 1, .28, 'streep', [0, 0], 0) },
     { id: 'cirkels', naam: 'Cirkels', w: 4 * u, svg: [[0, 4, 's'], [1, 4, 'i'], [1, 3, 's'], [1, 2, 's'], [1, 1, 's'], [1, 0, 's'], [2, .5, 'i'], [3, 1.5, 'i']].map(function (c, i) { return C(c[2], c[0], c[1], .46, 'bol', 0, i); }).join('') },
     { id: 'dikke-sok', naam: 'Dikke sok', w: 4 * u, svg: '<g class="a-wieg" style="transform-origin:' + n(2 * u) + 'px ' + H + 'px">' + vlag('i', 2.6, 1.4, .95, 1.1, true) + P('s', p('M', 0, 5, 'A', 1.6, 1.6, '0 0 1', 1.1, 3.48, 'V', 0, 'H', 2.6, 'V', 4, 'A', 1, 1, '0 0 1', 1.6, 5, 'Z')) + R('i', 1.1, .5, 1.5, .32, 'streep', [0, 0], 0) + '</g>' }
-  ];
+  ].concat([
+    { id: 'lijn-drie-kleuren', naam: 'Eén lijn, drie kleuren', w: 3.7 * u, svg:
+      L('kb', p('M', .5, 4.5, 'H', 1.5), 'tik', [1.5, 4.5]) + L('kg', p('M', 1.5, .5, 'L', 3.2, 1.75), 'vlag', [1.5, .5]) + L('kr', p('M', 1.5, 4.5, 'V', .5), 'stil') + C('kd', 1, 4, .5, 'stil') + C('kd', 1, 0, .5, 'stil') },
+    { id: 'lijn-in-lijn', naam: 'Lijn in lijn', w: 3.7 * u, svg:
+      '<path class="l kr" d="' + D + '"/><path class="l kg a-puls1" d="' + D + '" style="stroke-width:22"/><path class="l kb a-puls2" d="' + D + '" style="stroke-width:8"/>' },
+    { id: 'lijn-strepen', naam: 'Eén lijn, gestreepte sok', w: 3.7 * u, svg:
+      L('kb', p('M', 1.5, .5, 'L', 3.2, 1.75), 'vlag', [1.5, .5]) + '<path class="l kr" d="' + p('M', .5, 4.5, 'H', 1.5, 'V', .5) + '"/>' +
+      R('kg', 1, 1.25, 1, .3, 'streep', [0, 0], 2) + R('kb', 1, 1.85, 1, .3, 'streep', [0, 0], 1) + R('kg', 1, 2.45, 1, .3, 'streep', [0, 0], 0) + '<path class="kg" d="' + p('M', .62, 4, 'H', .5, 'A', .5, .5, '0 0 0', .5, 5, 'H', .62, 'Z') + '"/>' },
+    { id: 'lijn-verkleurt', naam: 'Eén lijn, wisselt van kleur', w: 3.7 * u, svg:
+      '<path class="l kr a-onder" d="' + D + '"/><path class="l kb a-over" pathLength="100" d="' + D + '"/>' },
+    { id: 'blokjes-bont', naam: 'Blokjes in kleur', w: 3.4 * u, svg: P('kb', hiel, 'golf', [0, 0], 0) + '<g transform="translate(' + n(-2 * g * u) + ' 0)">' + P('kg', teen, 'golf', [0, 0], 1) + '</g>' + R('kr', 1, 1 + g, 1, 3 - 3 * g, 'golf', [0, 0], 2) + R('kd', 1, 0, 1, 1 - g, 'golf', [0, 0], 3) + vlag('kg', 2 + 2 * g, 1.4, .9, 1) },
+    { id: 'negen-stippen', naam: 'Negen stippen, één per speler', w: 5 * u, svg: [[0, 4, 'kg'], [1, 4, 'kr'], [2, 4, 'kb'], [2, 3, 'kr'], [2, 2, 'kd'], [2, 1, 'kr'], [2, 0, 'kg'], [3, .5, 'kb'], [4, 1.5, 'kr']].map(function (c, i) { return C(c[2], c[0], c[1], .46, 'bol', 0, i); }).join('') },
+    { id: 'dikke-sok-strepen', naam: 'Dikke sok met strepen', w: 4 * u, svg: '<g class="a-wieg" style="transform-origin:' + n(2 * u) + 'px ' + H + 'px">' + vlag('kb', 2.6, 1.4, .95, 1.1, true) + P('kr', p('M', 0, 5, 'A', 1.6, 1.6, '0 0 1', 1.1, 3.48, 'V', 0, 'H', 2.6, 'V', 4, 'A', 1, 1, '0 0 1', 1.6, 5, 'Z')) + R('kg', 1.1, .5, 1.5, .32, 'streep', [0, 0], 2) + R('kb', 1.1, 1.14, 1.5, .32, 'streep', [0, 0], 1) + R('kg', 1.1, 1.78, 1.5, .32, 'streep', [0, 0], 0) + '</g>' }
+  ].map(function (l) { l.bont = true; return l; }));
 })();
 (function () {
   var $ = function (s, e) { return (e || document).querySelector(s); }, $$ = function (s, e) { return Array.prototype.slice.call((e || document).querySelectorAll(s)); };
