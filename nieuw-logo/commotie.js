@@ -2,16 +2,38 @@ var LETTERS={"W":836.5,"L":[{"ch":"C","x":46.4,"b":92.7,"d":"M4.2 2.1L4.2 2.1Q-7
 // Commotie: het woord als pure functie van de tijd. stand(beweging, t) geeft per letter waar ze staat.
 // Eenheid: hoofdletter = 100. De tweede O (index 4) is de zingende mond en staat altijd een tikje hoger.
 var HOOG = 18, MOND = 4, EXTRA = 3;
-var DUUR = { zingen: 5, noot: 5, koor: 4.5, stil: 1 };
+var DUUR = { blokjes: 6.4, zingen: 5, noot: 5, koor: 4.5, stil: 1 };
 function klem(x, a, b) { return x < a ? a : x > b ? b : x; }
 function zacht(u) { u = klem(u, 0, 1); return u * u * (3 - 2 * u); }
 function veer(t, f, d) { return t <= 0 ? 0 : 1 - Math.exp(-d * t) * Math.cos(6.2832 * f * t); }
-function stand(beweging, t, W) {
+// n = aantal blokken van de sok. sok: spreid (blokken uit elkaar), dy, r; b per blok: u (0 op haar plaats, 1 in de mond), dy, r, sy
+function stand(beweging, t, W, n) {
+  n = n || 6;
+  var sok = { spreid: 0, dy: 0, r: 0, b: [] }, j; for (j = 0; j < n; j++) sok.b.push({ u: 0, dy: 0, r: 0, sy: 1 });
   var l = [], i, extra = [];
   for (i = 0; i < 8; i++) l.push({ dx: 0, dy: i === MOND ? -HOOG : 0, sx: 1, sy: 1, r: 0, open: i === MOND ? 1 : 0 });
   for (i = 0; i < EXTRA; i++) extra.push({ zicht: 0, dx: 0, dy: 0, open: 1 });
   var m = l[MOND], breed = W;
-  if (beweging === 'zingen') {
+  if (beweging === 'blokjes') {
+    // de sok tikt twee keer, de O slikt haar in en zingt ze blokje per blokje weer bij elkaar
+    var hop = 0; [.5, .95].forEach(function (a) { var e = (t - a) / .4; if (e > 0 && e < 1) hop = Math.sin(Math.PI * e); });
+    sok.dy = -10 * hop; sok.spreid = .1 * hop;
+    var stap2 = Math.min(.32, 1.9 / n), S0 = 2.75, op = 0, hh = HOOG, slik = zacht((t - 1.5) / .15) * (1 - zacht((t - 2.12) / .14)), weg = t - 2.2;
+    op = slik * .9 + .35 * hop; hh += 8 * slik + 8 * hop;
+    if (weg > 0 && weg < .55) { var bol = Math.sin(Math.PI * weg / .55); m.sx = 1 + .13 * bol; m.sy = 1 - .09 * bol; op = -.75 * bol; hh -= 9 * bol; }
+    for (j = 0; j < n; j++) {
+      var naar = klem((t - 1.55 - (n - 1 - j) * .3 / n) / .34, 0, 1), a0 = S0 + j * stap2, terug = klem((t - a0) / .42, 0, 1), B = sok.b[j], land = t - a0 - .42;
+      B.u = terug > 0 ? 1 - (1 - Math.pow(1 - terug, 2.2)) : naar * naar * naar;
+      B.r = terug > 0 ? (j % 2 ? 1 : -1) * 200 * (1 - zacht(terug)) : (j % 2 ? 90 : -90) * naar * naar;
+      if (terug > 0 && land > 0) { var pl2 = Math.exp(-land * 12) * Math.sin(land * 30 + 1.4) * .16; B.sy = 1 - pl2; }
+      var laatste = j === n - 1, len = laatste ? .75 : stap2 * 1.05, e2 = (t - a0 + .04) / len;
+      if (e2 > 0 && e2 < 1) { var pg = laatste ? zacht(e2 / .2) * (1 - zacht((e2 - .7) / .3)) : Math.sin(Math.PI * e2); op = Math.max(op, .55 * pg + (laatste ? .1 : 0)); hh = Math.max(hh, HOOG + (10 + 30 * j / (n - 1)) * pg); }
+    }
+    var T2 = t - S0 - (n - 1) * stap2 - .42; if (T2 > 0 && T2 < .5) { var hp = Math.sin(Math.PI * T2 / .5); sok.dy = -9 * hp; sok.spreid = .07 * hp; }
+    var lg = zacht((t - S0 - (n - 1) * stap2) / .15) * (1 - zacht((t - S0 - (n - 1) * stap2 - .5) / .25));
+    m.dy = -hh; m.open = 1 + op; if (weg <= 0 || weg >= .55) { m.sy = 1 + .22 * Math.max(0, op); m.sx = 1 - .03 * Math.max(0, op); }
+    for (i = 0; i < 8; i++) if (i !== MOND) { var af2 = Math.abs(i - MOND), k2 = lg * Math.max(0, 1 - af2 * .28); l[i].r = (i < MOND ? -1 : 1) * 4 * k2; l[i].dx = (i < MOND ? -1 : 1) * 2.5 * k2; }
+  } else if (beweging === 'zingen') {
     // korte melodie: vier noten en een lange uithaal
     var noten = [[.5, 26], [.95, 34], [1.4, 24], [1.85, 42], [2.3, 58], [4.15, HOOG]], h = HOOG, vorig = HOOG;
     for (i = 0; i < noten.length; i++) if (t >= noten[i][0]) { h = vorig + (noten[i][1] - vorig) * veer(t - noten[i][0], 1.6, 9); vorig = noten[i][1]; } else break;
@@ -20,6 +42,7 @@ function stand(beweging, t, W) {
     var lang = zacht((t - 2.3) / .25) * (1 - zacht((t - 3.95) / .3));
     o = Math.max(o * .7, lang * (1 + .1 * Math.sin(t * 34)));
     m.dy = -h - lang * 1.6 * Math.sin(t * 34); m.sy = 1 + .16 * o; m.sx = 1 - .03 * o; m.open = 1 + .5 * o;
+    sok.spreid = .09 * o + .05 * lang; sok.dy = -7 * o - 5 * lang; for (j = 0; j < n; j++) sok.b[j].r = lang * 4 * Math.sin(t * 34 + j * 2);
     // de buren wijken een beetje en veren mee met de uithaal
     for (i = 0; i < 8; i++) if (i !== MOND) { var af = Math.abs(i - MOND), k = lang * Math.max(0, 1 - af * .28); l[i].r = (i < MOND ? -1 : 1) * 5 * k; l[i].dx = (i < MOND ? -1 : 1) * 3 * k; }
   } else if (beweging === 'koor') {
@@ -30,7 +53,9 @@ function stand(beweging, t, W) {
       if (i === MOND) l[i].open = 1 + .5 * boog;
       var na = s - (i === MOND ? .8 : .5); if (na > 0) { var pl = Math.exp(-na * 11) * Math.cos(na * 26) * .1; l[i].sy = 1 - pl; l[i].sx = 1 + pl * .6; }
     }
-    var slot = t - 3; if (slot > 0 && slot < .7) for (i = 0; i < 8; i++) { var v = Math.sin(Math.PI * slot / .7); l[i].dy -= 14 * v; if (i === MOND) l[i].open = 1 + .5 * v; }
+    for (j = 0; j < n; j++) { var sj = klem((t - .7 - j * 1.2 / n) / .5, 0, 1); sok.b[j].dy = -16 * Math.sin(Math.PI * sj); sok.b[j].r = (j % 2 ? 1 : -1) * 9 * Math.sin(Math.PI * sj); }
+    var slot = t - 3; if (slot > 0 && slot < .7) { sok.dy = -16 * Math.sin(Math.PI * slot / .7); sok.spreid = .06 * Math.sin(Math.PI * slot / .7); }
+    if (slot > 0 && slot < .7) for (i = 0; i < 8; i++) { var v = Math.sin(Math.PI * slot / .7); l[i].dy -= 14 * v; if (i === MOND) l[i].open = 1 + .5 * v; }
   } else if (beweging === 'noot') {
     // de lange noot: de O blijft klinken, COMMOOOOTIE
     var stap = 101, som = 0;
@@ -39,12 +64,13 @@ function stand(beweging, t, W) {
       som += aan; extra[i] = { zicht: aan, dx: som * stap, dy: -HOOG - som * 13 - aan * 1.5 * Math.sin(t * 30 - i), open: 1 + .35 * aan };
     }
     for (i = MOND + 1; i < 8; i++) l[i].dx = som * stap;
+    sok.dy = -som * 9; sok.spreid = som * .025; for (j = 0; j < n; j++) sok.b[j].r = som * 1.2 * Math.sin(t * 30 + j * 2);
     breed = W + som * stap; m.open = 1 + .3 * zacht((t - .5) / .3) * (1 - zacht((t - 3.7) / .4));
   }
-  return { l: l, extra: extra, breed: breed };
+  return { l: l, extra: extra, breed: breed, sok: sok };
 }
 /* opmaak: van stand naar transformaties; dezelfde functie maakt ook de beginstand in de html */
-function opmaak(L, W, st, stapel) {
+function opmaak(L, W, st, stapel, blok, op) {
   var uit = [], x0 = L[3].x - L[3].b / 2, b1 = L[2].x + L[2].b / 2, z1 = W / b1, w2 = W - x0, basisZ2 = W / w2;
   var z = stapel ? W / (w2 + st.breed - W) : W / st.breed, hoogste = 0;
   function zet(i, p, vol, bron) {
@@ -57,9 +83,46 @@ function opmaak(L, W, st, stapel) {
   var bovenrij = Math.max((100 + HOOG) * basisZ2, hoogste * z) + 18;
   for (var i = 0; i < 8; i++) uit.push(zet(i, st.l[i], 1));
   var ex = st.extra.map(function (e) { return zet(4, { dx: e.dx, dy: e.dy, sx: 1, sy: 1, open: e.open }, Math.max(e.zicht, .001)); });
-  return { letters: uit, extra: ex, vak: stapel ? [0, -(bovenrijRust(basisZ2) + 100 * z1), W, bovenrijRust(basisZ2) + 100 * z1] : [0, -100, W, 100] };
+  // de sok staat gecentreerd op het woord; blokken vliegen van en naar de mond
+  var maat = op ? op.maat : stapel ? 2 : 1.1, voet = op ? op.voet : stapel ? -(bovenrij + 100 * z1 + 30) : -112, cy = voet - 91 * maat, mo = st.l[4], mx = (L[4].x - (stapel ? x0 : 0) + mo.dx) * z, my = (mo.dy - 50) * z, so = st.sok;
+  var sokken = (blok || []).map(function (p, i) {
+    var b = so.b[i], q = 1 + so.spreid, u = b.u, hx = W / 2 + p.x * q * maat, hy = cy + (91 + (p.y - 91) * q + so.dy + b.dy) * maat, s = maat * (1 - .93 * u);
+    return 'translate(' + (hx + (mx - hx) * u).toFixed(2) + ' ' + (hy + (my - hy) * u - Math.sin(Math.PI * Math.sqrt(u)) * 34 * maat).toFixed(2) + ') rotate(' + (p.r + b.r).toFixed(2) + ') scale(' + s.toFixed(4) + ' ' + (s * b.sy).toFixed(4) + ')' + (u > .985 ? ' scale(.001)' : '');
+  });
+  return { sok: sokken, letters: uit, extra: ex, vak: stapel ? [0, -(bovenrijRust(basisZ2) + 100 * z1), W, bovenrijRust(basisZ2) + 100 * z1] : [0, -100, W, 100] };
 }
 function bovenrijRust(z2) { return (102 + HOOG) * z2 + 18; }
+// De geblokte soknoot van Ingmar als bouwdoos. Elk blok: d (pad rond eigen midden), x, y (plaats), k ('s' sok, 'i' inkt, 'g' geel); de volgorde is de zingvolgorde.
+// Eenheid: hele noot 182 hoog, midden op (0,0). Zelfde eenheid als de letters (hoofdletter = 100).
+var SOKKEN = ['klassiek', 'rood', 'strepen', 'dubbel', 'kort', 'bont', 'paar', 'los'];
+function blokken(soort) {
+  var b = 36.9, g = 4.9, v = 46.7, uit = [], f = function (n) { return +n.toFixed(2); };
+  function blok(k, x, y, w, h, vorm, r) {
+    var a = f(w / 2), c = f(h / 2), d = vorm === 'hiel' ? 'M' + -a + ' ' + -c + 'H' + a + 'A' + f(w) + ' ' + f(h) + ' 0 0 1 ' + -a + ' ' + c + 'Z'
+      : vorm === 'teen' ? 'M' + a + ' ' + -c + 'V' + c + 'A' + f(w) + ' ' + c + ' 0 0 1 ' + a + ' ' + -c + 'Z'
+      : vorm === 'vlag' ? 'M' + -a + ' ' + -c + 'A' + f(w) + ' ' + f(h) + ' 0 0 1 ' + a + ' ' + c + 'H' + -a + 'Z'
+      : 'M' + -a + ' ' + -c + 'H' + a + 'V' + c + 'H' + -a + 'Z';
+    uit.push({ d: d, k: k, x: f(x + w / 2), y: f(y + h / 2), r: r || 0 });
+  }
+  function voet(x, onder, kh, km, kt) { var y = onder - v; blok(kh, x, y, b, v, 'hiel'); blok(km, x - g - 19.7, y, 19.7, v); blok(kt, x - 2 * g - 19.7 - 23.3, y, 23.3, v, 'teen'); }
+  function been(x, boven, onder, kleuren) { var n = kleuren.length, h = (onder - boven - (n - 1) * g) / n; for (var i = n - 1; i >= 0; i--) blok(kleuren[i], x, boven + i * (h + g), b, h); }
+  var x = -16.6, T = -91, B = 91, F = 44.3;
+  if (soort === 'paar') {
+    // twee sokken aan een balk: een paar achtste noten
+    var x1 = -43.2, x2 = 59.8;
+    voet(x1, B, 'i', 's', 's'); been(x1, T + 32 + g, B - v - g, ['s']); voet(x2, B - 16, 'i', 's', 's'); been(x2, T + 32 + g, B - 16 - v - g, ['s']);
+    blok('i', x1, T, b, 32); blok('s', x1 + b + g, T, x2 - x1 - b - 2 * g, 32); blok('i', x2, T, b, 32);
+    return uit;
+  }
+  var kort = soort === 'kort', top = kort ? T + 44 : T, rood = soort === 'rood';
+  voet(x, B, rood ? 's' : 'i', 's', 's');
+  been(x, top + 32 + g, B - v - g, soort === 'strepen' ? ['s', 'i', 's'] : ['s']);
+  blok(rood ? 's' : 'i', x, top, b, 32);
+  if (soort === 'dubbel') { blok('s', x + b + g, top, F, 38, 'vlag'); blok('i', x + b + g, top + 38 + g, F, 38, 'vlag'); } else blok('s', x + b + g, top, F, F, 'vlag');
+  if (soort === 'los') [[2, 1, -6], [-5, 2, 7], [-9, -3, -10], [0, -3, 4], [4, -7, -8], [11, -7, 10]].forEach(function (q, i) { uit[i].x = f(uit[i].x + q[0]); uit[i].y = f(uit[i].y + q[1]); uit[i].r = q[2]; });
+  if (soort === 'bont') ['i', 'g', 's', 's', 'g', 'i'].forEach(function (k, i) { uit[i].k = k; });
+  return uit;
+}
 (function () {
   var L = LETTERS.L, W = LETTERS.W, $ = function (s, e) { return (e || document).querySelector(s); }, $$ = function (s, e) { return Array.prototype.slice.call((e || document).querySelectorAll(s)); };
   var html = document.documentElement; html.classList.add('js');
@@ -74,12 +137,16 @@ function bovenrijRust(z2) { return (102 + HOOG) * z2 + 18; }
 
   /* het woord */
   var svg = $('.woord'), g = $$('.l', svg), ex = $$('.e', svg), mond = $$('.l .in, .e .in', svg);
-  var q = new URLSearchParams(location.search), beweging = DUUR[q.get('beweging')] ? q.get('beweging') : 'zingen', PAUZE = 2.2;
+  var q = new URLSearchParams(location.search), beweging = DUUR[q.get('beweging')] ? q.get('beweging') : 'blokjes', PAUZE = 2.2;
+  var sg = $('.soknoot', svg), voetsok = $('.voet .soknoot'), blok = [], sp = [];
+  function maakSok(doel) { doel.textContent = ''; return blok.map(function (p) { var e = document.createElementNS('http://www.w3.org/2000/svg', 'path'); e.setAttribute('d', p.d); e.setAttribute('class', p.k); e.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ') rotate(' + p.r + ')'); doel.appendChild(e); return e; }); }
+  function kiesSok(w) { blok = blokken(w); maakSok(voetsok); sp = maakSok(sg); druk('sok', w); }
   var t = 0, vorig = 0, zichtbaar = true, bezig = false, hop = [];
   function teken(tijd, nu) {
-    var st = stand(rustig ? 'stil' : beweging, tijd, W);
+    var st = stand(rustig ? 'stil' : beweging, tijd, W, blok.length);
     for (var i = 0; i < 8; i++) if (hop[i]) { var u = (nu - hop[i]) / 450; if (u >= 1) hop[i] = 0; else { var b = Math.sin(Math.PI * u); st.l[i].dy -= 26 * b; st.l[i].sy += .08 * b; if (i === MOND) st.l[i].open += .5 * b; } }
-    var o = opmaak(L, W, st, smal.matches);
+    var o = opmaak(L, W, st, smal.matches, blok);
+    o.sok.forEach(function (tr, i) { sp[i].setAttribute('transform', tr); });
     svg.setAttribute('viewBox', o.vak.join(' '));
     o.letters.forEach(function (p, i) { g[i].setAttribute('transform', p.t); if (p.o) $('.in', g[i]).setAttribute('transform', p.o); });
     o.extra.forEach(function (p, i) { ex[i].setAttribute('transform', p.t); ex[i].style.visibility = st.extra[i].zicht > .02 ? 'visible' : 'hidden'; $('.in', ex[i]).setAttribute('transform', p.o); });
@@ -94,7 +161,7 @@ function bovenrijRust(z2) { return (102 + HOOG) * z2 + 18; }
   smal.addEventListener('change', function () { menu(false); teken(0, 0); });
   if ('IntersectionObserver' in window) new IntersectionObserver(function (r) { zichtbaar = r[0].isIntersecting; if (zichtbaar) start(); }).observe(svg);
   document.addEventListener('visibilitychange', start);
-  teken(0, 0); start();
+  kiesSok(SOKKEN.indexOf(q.get('sok')) < 0 ? 'klassiek' : q.get('sok')); teken(0, 0); start();
 
   /* stem: zaagtand door drie klinkerfilters, een zingende 'oo' */
   var ac;
@@ -109,9 +176,12 @@ function bovenrijRust(z2) { return (102 + HOOG) * z2 + 18; }
   var LADDER = [261.6, 293.7, 329.6, 349.2, 392, 440, 493.9, 523.3];
   svg.addEventListener('click', function (e) { var a = e.target.closest('.l'); if (!a) return; var i = g.indexOf(a); hop[i] = performance.now(); stem(LADDER[i], 0, .4, .5); start(); });
   $('.zing').addEventListener('click', function () {
-    kiesBeweging('zingen');
-    [[.5, 392], [.95, 440], [1.4, 349.2], [1.85, 523.3]].forEach(function (n) { stem(n[1], n[0], .34, .45); });
-    [[659.3, .4], [523.3, .22], [392, .22], [261.6, .25]].forEach(function (n) { stem(n[0], 2.3, 1.7, n[1]); });
+    kiesBeweging('blokjes');
+    // twee tikken, een slok, en dan een noot per blokje
+    var n = blok.length, stap = Math.min(.32, 1.9 / n), i;
+    stem(196, .5, .22, .35); stem(196, .95, .22, .35); stem(130.8, 2.2, .2, .4);
+    for (i = 0; i < n - 1; i++) stem(LADDER[i % 8] * (i > 7 ? 2 : 1), 2.75 + i * stap, stap * .85, .45);
+    [[523.3, .4], [392, .22], [329.6, .22], [261.6, .25]].forEach(function (a) { stem(a[0], 2.75 + (n - 1) * stap, .9, a[1]); });
   });
 
   /* kalender: zelfde gegevens als de echte site */
@@ -145,6 +215,6 @@ function bovenrijRust(z2) { return (102 + HOOG) * z2 + 18; }
   function kiesKleur(w) { html.dataset.kleur = w; druk('kleur', w); }
   function kiesBeweging(w) { beweging = w; t = 0; druk('beweging', w); start(); }
   kiesKleur(/^(roze|geel|rood|zwart)$/.test(q.get('kleur')) ? q.get('kleur') : 'roze'); druk('beweging', beweging);
-  $('.proef').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.kleurKeuze) { kiesKleur(b.dataset.kleurKeuze); onthoud('kleur', b.dataset.kleurKeuze); } if (b.dataset.bewegingKeuze) { kiesBeweging(b.dataset.bewegingKeuze); onthoud('beweging', b.dataset.bewegingKeuze); scrollTo({ top: 0, behavior: rustig ? 'auto' : 'smooth' }); } });
+  $('.proef').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.sokKeuze) { kiesSok(b.dataset.sokKeuze); onthoud('sok', b.dataset.sokKeuze); t = 0; teken(0, 0); start(); } if (b.dataset.kleurKeuze) { kiesKleur(b.dataset.kleurKeuze); onthoud('kleur', b.dataset.kleurKeuze); } if (b.dataset.bewegingKeuze) { kiesBeweging(b.dataset.bewegingKeuze); onthoud('beweging', b.dataset.bewegingKeuze); scrollTo({ top: 0, behavior: rustig ? 'auto' : 'smooth' }); } });
   if (q.has('t')) teken(+q.get('t'), 0);
 })();
