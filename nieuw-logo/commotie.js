@@ -84,11 +84,14 @@ function blokken(soort) {
   function onthoud(n, w) { q.set(n, w); history.replaceState(null, '', '?' + q + location.hash); }
   function druk(groep, w) { $$('[data-' + groep + '-keuze]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-' + groep + '-keuze') === w); }); }
   function kiesKleur(w) { html.dataset.kleur = w; druk('kleur', w); }
-  kiesKleur(/^(roze|geel|rood|zwart)$/.test(q.get('kleur')) ? q.get('kleur') : 'roze');
+  kiesKleur(/^(roze|geel|rood|zwart|jeans|munt|lila|gordijn|nacht|oranje)$/.test(q.get('kleur')) ? q.get('kleur') : 'roze');
+  function kiesPlaats(w) { html.dataset.plaats = w; druk('plaats', w); }
+  if (q.get('plaats') === 'midden') kiesPlaats('midden');
   if (SOKKEN.indexOf(q.get('sok')) > 0) kiesSok(q.get('sok'));
   $('.proef').addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.sokKeuze) { kiesSok(b.dataset.sokKeuze); onthoud('sok', b.dataset.sokKeuze); }
+    if (b.dataset.plaatsKeuze) { kiesPlaats(b.dataset.plaatsKeuze); onthoud('plaats', b.dataset.plaatsKeuze); }
     if (b.dataset.kleurKeuze) { kiesKleur(b.dataset.kleurKeuze); onthoud('kleur', b.dataset.kleurKeuze); }
   });
 })();

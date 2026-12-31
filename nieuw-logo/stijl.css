@@ -7,6 +7,12 @@
 [data-kleur=geel]{--vlak:var(--geel);--vlak2:var(--roze)}
 [data-kleur=rood]{--vlak:var(--rood);--letter:var(--wit);--sok:var(--wit);--mond:var(--inkt);--sokinkt:var(--inkt)}
 [data-kleur=zwart]{--vlak:var(--inkt);--letter:var(--wit)}
+[data-kleur=jeans]{--vlak:#C4D9EC;--vlak2:#FFF0C2;--letter:#16233F;--inkt:#16233F;--sok:#E3221C;--mond:#E3221C;--sokinkt:#16233F;--rood:#D11F1A}
+[data-kleur=munt]{--vlak:#BFE8D4;--vlak2:#FFD6D1;--letter:#12332B;--inkt:#12332B;--sok:#E3221C;--mond:#E3221C;--sokinkt:#12332B;--rood:#D11F1A}
+[data-kleur=lila]{--vlak:#DCD0F7;--vlak2:#FFE08A;--letter:#2A1745;--inkt:#2A1745;--sok:#E3221C;--mond:#E3221C;--sokinkt:#2A1745;--rood:#D11F1A}
+[data-kleur=gordijn]{--vlak:#4A0F1C;--vlak2:#F9CDBB;--letter:#FFE9DC;--inkt:#2A0810;--sok:#FF5040;--mond:#FF5040;--sokinkt:#FFE9DC;--rood:#C4281C}
+[data-kleur=nacht]{--vlak:#1E2452;--vlak2:#CFD3FC;--letter:#FFFFFF;--inkt:#141838;--sok:#FF5A4A;--mond:#FF5A4A;--sokinkt:#FFFFFF;--rood:#CF2A20}
+[data-kleur=oranje]{--vlak:#F16821;--vlak2:#FFD9BF;--letter:#1A120E;--inkt:#1A120E;--sok:#FFFFFF;--mond:#FFFFFF;--sokinkt:#1A120E;--rood:#A83A08}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
 body{margin:0;font:400 1.125rem/1.55 Bricolage,system-ui,sans-serif;color:var(--inkt);background:var(--wit)}
@@ -54,6 +60,11 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
 @keyframes golfvlag{0%,13%,100%{transform:none}3.5%{transform:translateY(-4px) rotate(-5deg)}8%{transform:rotate(2deg)}}
 @keyframes o{0%,14%,100%{transform:none}4%,9%{transform:translateY(-5px)}}
 @keyframes open{0%,14%,100%{transform:none}4%,9%{transform:scale(1.12,1.1)}}
+/* logo in het midden */
+[data-plaats=midden] .intro{grid-template-columns:1fr;justify-items:center;text-align:center;gap:clamp(1.5rem,2.5vw,2.25rem)}
+[data-plaats=midden] .intro h1{width:100%}
+[data-plaats=midden] .logo{margin:0 auto;width:min(62vw,31rem)}
+[data-plaats=midden] .intro p{margin-left:auto;margin-right:auto;font-size:clamp(1.35rem,2vw,2rem);max-width:19em}
 .podium{width:100%;height:clamp(20rem,50vw,75rem);object-fit:cover;object-position:62% 46%;background:var(--inkt)}
 
 /* kalender */
@@ -119,6 +130,7 @@ h3{font-weight:800;font-size:clamp(1.35rem,2.2vw,1.8rem);line-height:1.15;letter
 .proef fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:.3rem}
 .proef legend{float:left;padding:0 .4rem 0 0;font-weight:600}
 .proef button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;border-radius:8px;min-width:2.1rem;height:2.1rem;padding:0}
+.proef .breed{padding:0 .7rem}
 .proef button[aria-pressed=true]{background:#141111;color:#fff}
 .proef .staal{border-radius:50%;border:2px solid #141111;background:var(--s);margin:0 .15rem}
 .proef .staal[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 4px #141111;background:var(--s)}
